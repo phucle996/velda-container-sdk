@@ -1,4 +1,13 @@
 /target
+/dist
 Cargo.lock
 *.wasm
+!js/runtime/velda-js-runtime.wasm
+!python/runtime/velda-py-runtime.wasm
+go/build/
+js/build/
+js/velda-sdk/node_modules/
+js/velda-sdk/package-lock.json
+python/build/
+__pycache__/
 .DS_Store

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Unified Velda Container / Custom Script Wasm builder across all supported languages.
+# Usage:
+#   velda-build rust <pkg|dir> -o <out.wasm>
+#   velda-build go   <pkg-dir> -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build js   <entry.ts|js> -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build py   <entry.py> -o <out.wasm> [--script --headers=ref_mut --body=none]
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LANG="${1:-}"
+shift || true
+
+case "$LANG" in
+  rust|rs)         exec "$SCRIPT_DIR/build-rust.sh" "$@" ;;
+  go|golang)       exec "$SCRIPT_DIR/build-go.sh" "$@" ;;
+  js|ts|node)      exec "$SCRIPT_DIR/build-js.sh" "$@" ;;
+  py|python)       exec "$SCRIPT_DIR/build-py.sh" "$@" ;;
+  *)
+    echo "Usage: velda-build <rust|go|js|ts|py> <entry> -o <out.wasm> [--script --headers=... --body=...]" >&2
+    exit 2
+    ;;
+esac

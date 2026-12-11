@@ -10,6 +10,7 @@ Frozen host/guest binary contract between `velda-edge` (`velda-container`) and g
 | `velda_arena_ptr` | Func | `() -> i32` | Base address of mutable guest exchange arena (`>= __velda_rodata_end`) |
 | `velda_arena_len` | Func | `() -> i32` | Byte length of guest exchange arena |
 | `velda_handle` | Func | `(ctx_ptr: i32) -> i32` | Request entrypoint returning `0` (`Continue`), `1` (`Respond`), or `2` (`Reject`) |
+| `_initialize` | Func (optional) | `() -> ()` | Standard Wasm Reactor one-time initializer called once at instance creation (used by TinyGo, QuickJS-NG, PocketPy, C/Zig) |
 
 Optional custom section for `custom_script` plugins (mandatory for middleware plugins, omitted for serverless containers):
 - Section name: `velda_meta` (16 bytes)

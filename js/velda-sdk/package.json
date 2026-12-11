@@ -1,0 +1,14 @@
+{
+  "name": "@velda/sdk",
+  "version": "0.1.0",
+  "description": "JavaScript/TypeScript SDK and Wasm bundler for Velda Edge Containers and Custom Scripts (ABI v1)",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "bin": {
+    "velda-build-js": "./bin/velda-build-js.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
