@@ -1,0 +1,8 @@
+{
+  "name": "@velda/assemblyscript-sdk",
+  "version": "0.1.0",
+  "description": "AssemblyScript (bare-Wasm TypeScript) SDK for Velda Edge Containers and Custom Scripts (ABI v1)",
+  "dependencies": {
+    "assemblyscript": "^0.28.0"
+  }
+}

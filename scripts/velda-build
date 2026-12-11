@@ -3,21 +3,31 @@ set -euo pipefail
 
 # Unified Velda Container / Custom Script Wasm builder across all supported languages.
 # Usage:
-#   velda-build rust <pkg|dir> -o <out.wasm>
-#   velda-build go   <pkg-dir> -o <out.wasm> [--script --headers=ref_mut --body=none]
-#   velda-build js   <entry.ts|js> -o <out.wasm> [--script --headers=ref_mut --body=none]
-#   velda-build py   <entry.py> -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build rust <pkg|dir>       -o <out.wasm>
+#   velda-build go   <pkg-dir>       -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build js   <entry.ts|js>   -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build py   <entry.py>      -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build java <mvn-mod-dir>   -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build c    <source.c|cpp>  -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build zig  <source.zig>    -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build as   <entry.ts>      -o <out.wasm> [--script --headers=ref_mut --body=none]
+#   velda-build lua  <entry.lua>     -o <out.wasm> [--script --headers=ref_mut --body=none]
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LANG="${1:-}"
 shift || true
 
 case "$LANG" in
-  rust|rs)         exec "$SCRIPT_DIR/build-rust.sh" "$@" ;;
-  go|golang)       exec "$SCRIPT_DIR/build-go.sh" "$@" ;;
-  js|ts|node)      exec "$SCRIPT_DIR/build-js.sh" "$@" ;;
-  py|python)       exec "$SCRIPT_DIR/build-py.sh" "$@" ;;
+  rust|rs)                  exec "$SCRIPT_DIR/build-rust.sh" "$@" ;;
+  go|golang)                exec "$SCRIPT_DIR/build-go.sh" "$@" ;;
+  js|ts|node)               exec "$SCRIPT_DIR/build-js.sh" "$@" ;;
+  py|python)                exec "$SCRIPT_DIR/build-py.sh" "$@" ;;
+  java|jvm|kotlin)          exec "$SCRIPT_DIR/build-java.sh" "$@" ;;
+  c|cpp|c++)                exec "$SCRIPT_DIR/build-c.sh" "$@" ;;
+  zig)                      exec "$SCRIPT_DIR/build-zig.sh" "$@" ;;
+  as|assemblyscript)        exec "$SCRIPT_DIR/build-as.sh" "$@" ;;
+  lua)                      exec "$SCRIPT_DIR/build-lua.sh" "$@" ;;
   *)
-    echo "Usage: velda-build <rust|go|js|ts|py> <entry> -o <out.wasm> [--script --headers=... --body=...]" >&2
+    echo "Usage: velda-build <rust|go|js|ts|py|java|c|cpp|zig|as|lua> <entry> -o <out.wasm> [--script --headers=... --body=...]" >&2
     exit 2
     ;;
 esac
