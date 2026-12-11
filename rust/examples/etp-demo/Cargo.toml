@@ -1,0 +1,12 @@
+[package]
+name = "etp-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+velda-sdk = { path = "../../velda-sdk" }

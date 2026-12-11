@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "rust/velda-sdk",
+    "rust/velda-sdk-macros",
+    "rust/examples/hello-worker",
+    "rust/examples/etp-demo",
+    "rust/examples/auth-guard",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/phucle996/velda-container-sdk"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
